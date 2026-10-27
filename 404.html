@@ -17,20 +17,25 @@
 </head>
 <!-- Página gerada por tools/seo.mjs. Edite lá e rode: node tools/seo.mjs -->
 <body data-home="/">
-  <a class="skip" href="/#produtos">Pular para os produtos</a>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
   <header class="topbar" id="topo">
     <div class="wrap topbar__in">
       <a class="logo" href="/#topo" aria-label="mstag, voltar ao início">
         <img class="logo__img" src="/assets/logo/mstag-preto-azul.png" alt="mstag" width="608" height="160">
       </a>
-      <nav class="nav" aria-label="Seções">
+      <nav class="nav" id="menuPrincipal" aria-label="Menu principal">
+        <a href="/produtos/">Produtos</a>
         <a href="/#como-funciona">Como funciona</a>
-        <a href="/#produtos">Produtos</a>
-        <a href="/#personalize">Personalize</a>
-        <a href="/#duvidas">Dúvidas</a>
         <a href="/revenda-plaquinha-nfc/">Revenda</a>
+        <a href="/sobre/">Sobre</a>
+        <a href="/atendimento/">Atendimento</a>
+        <a class="nav__whats" data-whats="Olá! Vim pelo site da mstag." data-medir="menu" href="#" target="_blank" rel="noopener">Falar no WhatsApp</a>
       </nav>
+      <button class="menu-btn" type="button" id="abrirMenu" aria-controls="menuPrincipal" aria-expanded="false">
+        <span class="menu-btn__icon" aria-hidden="true"><i></i><i></i></span>
+        <span class="menu-btn__txt">Menu</span>
+      </button>
       <button class="cart-btn" type="button" id="abrirCarrinho" aria-label="Abrir carrinho">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.4" fill="currentColor"/><circle cx="17" cy="20" r="1.4" fill="currentColor"/></svg>
         <span>Carrinho</span>
@@ -39,7 +44,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="conteudo">
     <section class="section">
       <div class="wrap">
         <header class="section__head">
@@ -47,18 +52,24 @@
           <h1 class="nf__title">Essa página não existe ou mudou de lugar</h1>
           <p class="section__lead">Pode ter sido um link antigo ou um erro de digitação. As plaquinhas continuam aqui.</p>
           <div class="hero__ctas">
-            <a class="btn btn--primary" href="/#produtos">Ver as plaquinhas <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="btn btn--primary" href="/produtos/">Ver os produtos <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             <a class="btn btn--ghost" href="/">Ir para a página inicial</a>
           </div>
         </header>
         <p class="eyebrow">Talvez você esteja procurando</p>
         <div class="related nf__related">
+          <a class="related__card" href="/produtos/"><b>Todos os produtos</b><span>Plaquinhas, cartão, personalizada e display multi-link, com preços.</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="related__card" href="/produtos/placa-avaliacao-google/"><b>Placa de avaliação Google</b><span>A placa padrão de acrílico, 10 × 10 cm ou 10 × 15 cm em L, com NFC e QR code.</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="related__card" href="/produtos/placa-nfc-personalizada/"><b>Placa NFC personalizada</b><span>Com o seu logo, as suas cores e o seu texto, em 10 × 10, 10 × 15 ou 20 × 30 cm.</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="related__card" href="/produtos/display-nfc-multilink/"><b>Display NFC multi-link</b><span>Uma página com cardápio, Wi-Fi, Pix e redes, aberta por NFC ou QR code na mesa.</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a class="related__card" href="/plaquinha-avaliacao-google/"><b>Plaquinha de avaliação Google</b><span>Como funciona, onde colocar e o que o Google permite na hora de pedir avaliações.</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a class="related__card" href="/plaquinha-nfc/"><b>O que é plaquinha NFC</b><span>O que é NFC, o que dá para fazer com uma placa NFC e como ela se compara ao QR code.</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a class="related__card" href="/plaquinha-nfc-instagram/"><b>Plaquinha NFC Instagram</b><span>Como transformar quem entra na loja em seguidor, com NFC e QR code.</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a class="related__card" href="/cartao-nfc-avaliacao-google/"><b>Cartão NFC avaliação Google</b><span>O cartão dupla face que fica em pé no balcão ou vai na mão do atendente.</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a class="related__card" href="/cardapio-digital-nfc/"><b>Cardápio digital NFC para mesa</b><span>Cardápio, Wi-Fi, Pix e avaliação na mesa, numa placa só.</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          <a class="related__card" href="/revenda-plaquinha-nfc/"><b>Seja revendedor</b><span>Compre com preço de revenda a partir de 6 unidades e configure as placas na hora pelo app.</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="related__card" href="/revenda-plaquinha-nfc/"><b>Seja revendedor</b><span>Pedido a partir de 6 unidades, modelos misturados e painel sem mensalidade para configurar cada placa.</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="related__card" href="/sobre/"><b>Sobre a mstag</b><span>Quem está por trás da mstag e como falar com a gente.</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="related__card" href="/atendimento/"><b>Atendimento</b><span>Pedido, prazos, frete, pagamento, trocas e privacidade.</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </div>
     </section>
@@ -76,6 +87,27 @@
         <li><a id="linkInstagram" href="https://instagram.com/mstagbr" target="_blank" rel="noopener">Instagram @mstagbr</a></li>
         <li><span data-loja="email">contato@mstag.com.br</span></li>
       </ul>
+      <nav class="footer__guias" aria-label="Produtos">
+        <b>Produtos</b>
+        <!--SEO-PRODUTOS-RODAPE-START (gerado por tools/seo.mjs)-->
+        <ul>
+          <li><a href="/produtos/">Todos os produtos</a></li>
+          <li><a href="/produtos/placa-avaliacao-google/">Placa de avaliação Google</a></li>
+          <li><a href="/produtos/placa-nfc-personalizada/">Placa NFC personalizada</a></li>
+          <li><a href="/produtos/display-nfc-multilink/">Display NFC multi-link</a></li>
+          <li><a href="/cartao-nfc-avaliacao-google/">Cartão NFC avaliação Google</a></li>
+        </ul>
+        <!--SEO-PRODUTOS-RODAPE-END-->
+      </nav>
+      <nav class="footer__guias" aria-label="Empresa">
+        <b>Empresa</b>
+        <ul>
+          <li><a href="/sobre/">Sobre a mstag</a></li>
+          <li><a href="/atendimento/">Atendimento, entrega e trocas</a></li>
+          <li><a href="/revenda-plaquinha-nfc/">Seja revendedor</a></li>
+          <li><a href="https://app.mstag.com.br" target="_blank" rel="noopener">Painel do revendedor</a></li>
+        </ul>
+      </nav>
       <nav class="footer__guias" aria-label="Guias">
         <b>Guias</b>
         <!--SEO-GUIAS-START (gerado por tools/seo.mjs)-->
@@ -89,7 +121,9 @@
         </ul>
         <!--SEO-GUIAS-END-->
       </nav>
-      <p class="footer__copy muted">© <span id="ano">2026</span> mstag · Hinnovation. Google, Instagram e WhatsApp são marcas de seus respectivos donos.</p>
+      <!--SEO-EMPRESA-START (gerado por tools/seo.mjs a partir de LOJA.empresa)-->
+      <p class="footer__copy muted">© <span id="ano">2026</span> mstag · Hinnovation LTDA · CNPJ 58.404.029/0001-19 · Curitiba-PR. Google, Instagram e WhatsApp são marcas de seus respectivos donos.</p>
+      <!--SEO-EMPRESA-END-->
     </div>
   </footer>
 

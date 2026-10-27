@@ -22,7 +22,7 @@ export const PAGINAS = [
     kicker: "Placa de avaliação Google · NFC + QR code",
     h1: "Plaquinha de avaliação Google que o cliente usa em <em>um toque</em>",
     lead: "Coloque no balcão e peça a avaliação no melhor momento, logo depois de um bom atendimento. O cliente aproxima o celular ou aponta a câmera e cai direto na tela de estrelas do seu perfil no Google, sem precisar procurar a sua empresa.",
-    destaques: ["Abre direto nas estrelas do seu perfil", "NFC e QR code na mesma placa", "Chega gravada e testada"],
+    destaques: ["Abre direto na tela de avaliação", "NFC e QR code na mesma placa", "Chega gravada e testada"],
     visual: { tipo: "classica", foto: "assets/cartao/cartao-google-preto-suporte.webp" },
     mostrar: ["classica", "cartao-google", "google", "kit"],
     passos: [
@@ -33,7 +33,7 @@ export const PAGINAS = [
     secoes: [
       {
         eyebrow: "Por que funciona",
-        titulo: "Por que uma placa de avaliação Google traz mais avaliações",
+        titulo: "Por que a placa ajuda a pedir avaliações",
         html: `<p>A maioria dos clientes satisfeitos não avalia porque dá trabalho: abrir o Google, procurar a empresa, achar o perfil certo e encontrar o botão de avaliar. A plaquinha corta esse caminho. Com um toque, a tela de avaliação já está aberta.</p>
 <p>O momento também conta. Pedir a avaliação no balcão, enquanto a experiência ainda está fresca, funciona melhor do que mandar um link dias depois.</p>
 <p>E avaliações fazem diferença para ser encontrado. Segundo a própria Google, a quantidade de avaliações e a nota do seu perfil fazem parte do que define a posição da empresa nas buscas locais e no Google Maps.</p>`,
@@ -156,11 +156,11 @@ export const PAGINAS = [
   {
     slug: "plaquinha-nfc-instagram",
     menu: "Plaquinha NFC Instagram",
-    titulo: "Plaquinha NFC Instagram: ganhe seguidores no balcão | mstag",
+    titulo: "Plaquinha NFC Instagram: seu perfil a um toque no balcão | mstag",
     descricao: "Plaquinha NFC para Instagram com QR code: o cliente aproxima o celular e abre o seu perfil pronto para seguir. Para balcão e provador. A partir de {PRECO_MIN}.",
     resumo: "Como transformar quem entra na loja em seguidor, com NFC e QR code.",
     kicker: "Placa NFC para Instagram · NFC + QR code",
-    h1: "Plaquinha NFC para Instagram: quem passa pelo balcão <em>vira seguidor</em>",
+    h1: "Plaquinha NFC para Instagram: o seu perfil <em>a um toque</em> no balcão",
     lead: "Quem compra na sua loja é o seguidor mais valioso que existe. A plaquinha NFC Instagram abre o seu perfil com um toque, pronto para o cliente tocar em Seguir, sem digitar o @ nem procurar o seu nome.",
     destaques: ["Abre o perfil direto no Instagram", "NFC e QR code na mesma placa", "Chega gravada e testada"],
     visual: { tipo: "placa", modelo: "instagram", cor: "light" },
@@ -287,8 +287,8 @@ export const PAGINAS = [
 <li><b>Menos espera</b><span>O cliente olha o cardápio enquanto o garçom atende outra mesa.</span></li>
 <li><b>Wi-Fi sem soletrar senha</b><span>Rede e senha aparecem no celular do cliente.</span></li>
 <li><b>Pix na mesa</b><span>A chave Pix fica à mão na hora de pagar.</span></li>
-<li><b>Mais avaliações</b><span>O botão de avaliar no Google fica na mesma placa.</span></li>
-<li><b>Mais seguidores</b><span>O Instagram do restaurante a um toque.</span></li>
+<li><b>Avaliação à mão</b><span>O botão de avaliar no Google fica na mesma placa.</span></li>
+<li><b>Instagram a um toque</b><span>O perfil do restaurante abre sem digitar o @.</span></li>
 </ul>`,
       },
       {
@@ -316,56 +316,98 @@ export const PAGINAS = [
     slug: "revenda-plaquinha-nfc",
     menu: "Seja revendedor",
     semLoja: true,
-    titulo: "Revenda Plaquinha NFC: seja um revendedor mstag | mstag",
-    descricao: "Revenda plaquinhas NFC de avaliação Google, Instagram e WhatsApp. Compre a partir de 6 unidades com preço de revenda e configure cada placa na hora pelo app mstag.",
-    resumo: "Compre com preço de revenda a partir de 6 unidades e configure as placas na hora pelo app.",
+    titulo: "Revenda de Plaquinha NFC: pedido mínimo, painel e prazos | mstag",
+    descricao: "Revenda plaquinhas NFC de avaliação Google, Instagram e WhatsApp. Pedido a partir de {REV_MIN} unidades, modelos e cores misturados e painel do revendedor sem mensalidade.",
+    resumo: "Pedido a partir de {REV_MIN} unidades, modelos misturados e painel sem mensalidade para configurar cada placa.",
     kicker: "Programa de revenda mstag",
-    h1: "Revenda plaquinhas NFC e <em>ganhe na diferença</em>",
-    lead: "Compre um lote com preço de revenda a partir de 6 unidades, venda para os negócios da sua região e configure cada plaquinha na frente do cliente, pelo app mstag. Você define o preço de venda.",
-    destaques: ["Pedido a partir de 6 unidades", "Quanto mais compra, menor o preço", "Configure na hora pelo app"],
+    h1: "Revenda plaquinhas NFC com <em>painel próprio</em> e sem mensalidade",
+    lead: "Compre um lote a partir de {REV_MIN} unidades, misturando modelos e cores, e venda para os negócios da sua região. Cada plaquinha chega gravada, testada e ligada à sua conta: na hora da venda, você escolhe no painel para onde ela leva o cliente. O preço de venda é você quem define.",
+    destaques: ["Pedido a partir de {REV_MIN} unidades", "Misture modelos e cores", "Painel do revendedor sem mensalidade"],
     visual: { tipo: "duo", placa: { modelo: "instagram", cor: "light" } },
     mostrar: [],
     cta: {
       topo: [
-        { texto: "Quero revender", whats: "Olá! 👋 Quero ser revendedor mstag. Pode me passar os preços de revenda?" },
-        { texto: "Acessar o app", href: "https://app.mstag.com.br" },
+        { texto: "Quero revender", whats: "Olá! 👋 Quero ser revendedor mstag. Pode me passar os valores de cada faixa?" },
+        { texto: "Ver perguntas frequentes", href: "#duvidas" },
       ],
-      finalTitulo: "Vamos vender juntos?",
-      finalTexto: "Chame a gente no WhatsApp para receber os preços de revenda de cada faixa e fazer o seu primeiro pedido.",
+      finalTitulo: "Vamos conversar sobre o seu primeiro lote?",
+      finalTexto: "Chame a gente no WhatsApp para receber os valores de cada faixa, calcular o frete pelo seu CEP e montar o pedido.",
       final: [
-        { texto: "Quero revender", whats: "Olá! 👋 Quero ser revendedor mstag. Pode me passar os preços de revenda?" },
-        { texto: "Acessar o app", href: "https://app.mstag.com.br" },
+        { texto: "Quero revender", whats: "Olá! 👋 Quero ser revendedor mstag. Pode me passar os valores de cada faixa?" },
+        { texto: "Já sou revendedor: acessar o painel", href: "https://app.mstag.com.br" },
       ],
     },
     passosTitulo: "Como funciona a revenda, do pedido à venda",
     passos: [
-      ["Faça o seu pedido", "Pelo WhatsApp, a partir de 6 unidades, e informe o e-mail que você vai usar no app. O preço de cada plaquinha depende da faixa de quantidade do pedido."],
-      ["Ative a sua conta pelo e-mail", "Criamos a sua conta com o lote já vinculado e enviamos um link de ativação para o seu e-mail. Você cria a sua senha e já vê todas as plaquinhas do lote no app."],
-      ["Venda e configure na hora", "Na frente do cliente, escaneie a plaquinha, abra o painel em app.mstag.com.br e coloque o link dele: Google, Instagram, WhatsApp ou cardápio."],
+      ["Monte o pedido", "Pelo WhatsApp, a partir de {REV_MIN} unidades, dizendo quantas quer de cada modelo e cor. Informe também o e-mail que vai usar no painel."],
+      ["Receba o lote e ative a conta", "As plaquinhas chegam gravadas, testadas e ligadas à sua conta. O convite para criar a sua senha chega por e-mail."],
+      ["Venda e configure na hora", "Na frente do cliente, aproxime o celular da plaquinha ou leia o QR code, escolha o destino no painel e deixe o cliente testar ali mesmo."],
     ],
     secoes: [
       {
-        eyebrow: "Preço de revenda",
-        titulo: "Quanto mais você compra, menor o preço",
-        html: `<p>O preço de revenda de cada plaquinha depende da quantidade de unidades no pedido. São três faixas, para a plaquinha 10 × 10 cm e para a 10 × 15 cm em L:</p>
-<ul class="lp-grid-list lp-faixas">
-<li><span class="lp-faixas__q">6 a 14</span><b>unidades por pedido</b><span>Primeira faixa, para começar a revender.</span></li>
-<li><span class="lp-faixas__q">15 a 29</span><b>unidades por pedido</b><span>Preço de revenda menor por plaquinha.</span></li>
-<li><span class="lp-faixas__q">30 ou mais</span><b>unidades por pedido</b><span>O menor preço de revenda.</span></li>
-</ul>
-<p>Os valores de cada faixa são passados pelo WhatsApp. O preço de venda para o seu cliente é você quem define. Como referência, no nosso site a plaquinha 10 × 10 cm sai por R$ 79,99 e a 10 × 15 cm em L por R$ 89,99.</p>`,
+        eyebrow: "Investimento",
+        titulo: "Pedido mínimo e valores por faixa",
+        html: `{REVENDA_FAIXAS}`,
       },
       {
-        eyebrow: "O app",
-        titulo: "O app mstag faz o trabalho pesado",
-        html: `<p>Todas as plaquinhas do seu lote já chegam vinculadas à sua conta em <a href="https://app.mstag.com.br" target="_blank" rel="noopener">app.mstag.com.br</a>. Você não precisa de gravador de NFC nem de nenhum aplicativo extra.</p>
+        eyebrow: "Modelos",
+        titulo: "Quais plaquinhas posso revender",
+        html: `<p>A faixa de preço vale para a <b>soma do pedido</b>. Você pode misturar modelos e cores como quiser: por exemplo, 4 de avaliação Google e 2 de Instagram já somam 6 unidades.</p>
+{REVENDA_MODELOS}
+<p>Outro tamanho ou um modelo do site que não está na lista? Pergunte no WhatsApp antes de fechar o pedido.</p>`,
+      },
+      {
+        eyebrow: "Dois lados",
+        titulo: "O que o revendedor vê e o que o cliente vê",
+        html: `<div class="lp-duo">
+<div class="lp-duo__col"><b>Você, revendedor: o painel</b>
+<ul>
+<li>Fica em <a href="https://app.mstag.com.br" target="_blank" rel="noopener">app.mstag.com.br</a>, no navegador do celular ou do computador, e pode ser instalado como app.</li>
+<li>Mostra as plaquinhas do seu lote, os seus clientes e as leituras de cada placa.</li>
+<li>É onde você ativa cada plaquinha e escolhe ou troca o destino.</li>
+<li>Sem mensalidade: o acesso vem junto com o lote.</li>
+</ul></div>
+<div class="lp-duo__col"><b>O seu cliente e quem visita o negócio dele</b>
+<ul>
+<li>Aproximam o celular (NFC) ou apontam a câmera (QR code).</li>
+<li>O destino abre direto no navegador: avaliação no Google, Instagram, WhatsApp ou cardápio.</li>
+<li>Não baixam aplicativo e não precisam de conta na mstag.</li>
+<li>Não veem o painel: ele é só seu.</li>
+</ul></div>
+</div>`,
+      },
+      {
+        eyebrow: "Configuração",
+        titulo: "Como funciona a configuração e a troca de link",
+        html: `<p>Nas plaquinhas de revenda, o NFC e o QR code guardam um endereço próprio da mstag, exclusivo de cada placa. Quando alguém lê a plaquinha, esse endereço leva para o destino que você escolheu no painel.</p>
 <ol class="lp-ol">
-<li>Fechou uma venda? Escaneie a plaquinha com o seu celular, na frente do cliente.</li>
-<li>O painel do app abre direto naquela plaquinha.</li>
-<li>Coloque o link que o cliente quer: avaliação no Google, Instagram, WhatsApp, cardápio ou outro.</li>
-<li>Pronto: o cliente aproxima o celular e já testa ali mesmo, com você.</li>
+<li>Aproxime o celular da plaquinha ou leia o QR code: com a sua conta, abre a ativação daquela placa.</li>
+<li>Escolha o cliente ou cadastre na hora, buscando o estabelecimento pelo nome.</li>
+<li>Escolha o destino: avaliação no Google, Instagram, WhatsApp, cardápio ou outro link.</li>
+<li>Pronto: o cliente aproxima o celular e testa com você.</li>
 </ol>
-<p>Configurar na hora, na frente do cliente, passa confiança e fecha a venda sem idas e vindas.</p>`,
+<p><b>Posso alterar o link depois?</b> Sim. O que está impresso e gravado na plaquinha não muda; você troca o destino no painel quando precisar, sem reimprimir nem regravar.</p>
+<div class="lp-callout"><b>Bom saber</b>
+<ul>
+<li>Como a leitura passa pelo endereço da mstag, a plaquinha depende desse serviço no ar e da sua conta ativa para redirecionar.</li>
+<li>A placa não precisa de bateria nem de internet, mas o celular de quem lê precisa de internet para abrir o destino.</li>
+<li>Plaquinhas no seu estoque só são ativadas por você, não por quem escanear.</li>
+</ul></div>`,
+      },
+      {
+        eyebrow: "Lote, prazos e suporte",
+        titulo: "O que vem no lote e quando chega",
+        html: `<ul class="lp-grid-list">
+<li><b>No lote</b><span>As plaquinhas que você pediu, cada uma gravada, testada e ligada à sua conta, e o acesso ao painel enviado por e-mail.</span></li>
+<li><b>Produção</b><span>{PRAZO} depois do pedido confirmado.</span></li>
+<li><b>Transporte</b><span>Enviamos para todo o Brasil. O frete e o prazo de entrega dependem do seu CEP e são informados no WhatsApp, antes do pagamento.</span></li>
+<li><b>Suporte</b><span>Direto com a gente pelo WhatsApp {WHATS}, inclusive para tirar dúvidas no painel e na ativação.</span></li>
+</ul>`,
+      },
+      {
+        eyebrow: "Simulação",
+        titulo: "Faturamento não é lucro",
+        html: `{REVENDA_SIMULACAO}`,
       },
       {
         eyebrow: "Para quem é",
@@ -373,21 +415,27 @@ export const PAGINAS = [
         html: `<ul class="lp-grid-list">
 <li><b>Agências e social media</b><span>Mais um serviço para oferecer aos clientes que você já atende.</span></li>
 <li><b>Gráficas e comunicação visual</b><span>Um produto que combina com cartões, banners e cardápios.</span></li>
-<li><b>Representantes comerciais</b><span>Leve na visita e feche a venda ali mesmo.</span></li>
+<li><b>Representantes comerciais</b><span>Leve na visita e mostre funcionando ali mesmo.</span></li>
 <li><b>Vendas porta a porta</b><span>Demonstração na hora: o cliente aproxima o celular e entende.</span></li>
 </ul>`,
       },
     ],
     faq: [
-      ["Qual é o pedido mínimo para revender?", "O pedido mínimo é de 6 unidades. A partir de 15 e de 30 unidades por pedido, o preço de revenda de cada plaquinha fica menor."],
-      ["Quais plaquinhas posso revender?", "A plaquinha 10 × 10 cm e a plaquinha 10 × 15 cm em L. Cada tamanho tem o seu preço de revenda em cada faixa de quantidade."],
-      ["Como as plaquinhas ficam ligadas à minha conta?", "Quando o pedido é confirmado, a gente cria a sua conta com o lote já vinculado e envia um e-mail com um link de ativação. Você cria a sua própria senha e entra em app.mstag.com.br com todas as plaquinhas do lote na conta. Não precisa escanear nada para ativar."],
-      ["O link de ativação expirou. E agora?", "Por segurança, o link de ativação vale por 48 horas e nenhuma senha é enviada por e-mail. Se ele expirar, chame a gente no WhatsApp que enviamos um novo link."],
-      ["Como configuro a plaquinha do meu cliente?", "Escaneie a plaquinha, abra o painel em app.mstag.com.br e coloque o link que o cliente quer. Dá para fazer na hora, na frente dele."],
-      ["Por quanto devo vender?", "Você define o seu preço de venda. Como referência, no site da mstag a plaquinha 10 × 10 cm sai por R$ 79,99 e a 10 × 15 cm em L por R$ 89,99."],
-      ["O meu cliente precisa baixar algum aplicativo?", "Não. O cliente dele só aproxima o celular ou aponta a câmera no QR code. O app é só para você, revendedor, configurar as plaquinhas."],
-      ["Como recebo o meu lote?", "Enviamos para todo o Brasil. O frete é calculado pelo seu CEP no atendimento pelo WhatsApp."],
+      ["Qual é o investimento inicial?", "O primeiro pedido tem no mínimo {REV_MIN} unidades. O investimento é a quantidade vezes o valor da faixa, mais o frete para o seu CEP. {REVENDA_INVESTIMENTO}"],
+      ["Qual é o pedido mínimo para revender?", "{REV_MIN} unidades por pedido, somando todos os modelos. Com 15 ou mais e com 30 ou mais unidades, o valor de cada plaquinha fica menor."],
+      ["Posso misturar modelos e cores?", "Pode. A faixa de preço vale para a quantidade total do pedido, com os modelos e as cores que você quiser."],
+      ["Quais produtos estão disponíveis para revenda?", "{REVENDA_MODELOS_TXT}. Outros modelos e tamanhos, consulte no WhatsApp."],
+      ["Como funciona a configuração no app?", "Você aproxima o celular da plaquinha ou lê o QR code, escolhe o cliente e o destino no painel em app.mstag.com.br e a placa já passa a funcionar. Dá para fazer na frente do cliente."],
+      ["Posso alterar o link depois?", "Pode. Nas plaquinhas de revenda, o NFC e o QR code apontam para um endereço da mstag, e você troca o destino pelo painel sem reimprimir nem regravar a placa."],
+      ["Existe mensalidade?", "Não. O painel do revendedor vem junto com o lote, sem mensalidade."],
+      ["O que vem no lote?", "As plaquinhas do seu pedido, gravadas, testadas e ligadas à sua conta, e o convite por e-mail para acessar o painel."],
+      ["Qual é o suporte?", "Atendimento direto com a mstag pelo WhatsApp {WHATS}, para pedidos, painel e ativação."],
+      ["Quais são os prazos de produção e transporte?", "A produção leva {PRAZO} depois do pedido confirmado. O frete e o prazo de transporte dependem do seu CEP e são informados no WhatsApp antes do pagamento."],
+      ["O convite do painel expirou. E agora?", "Por segurança, o link do convite vale por {CONVITE} e nenhuma senha é enviada por e-mail. Se ele expirar, chame a gente no WhatsApp que enviamos um novo."],
+      ["O meu cliente precisa baixar algum aplicativo?", "Não. Quem visita o negócio só aproxima o celular ou aponta a câmera. O painel é só para você, revendedor."],
+      ["Por quanto devo vender?", "Você define o seu preço de venda. Como referência, no site da mstag a plaquinha 10 × 10 cm sai por {PRECO_SITE_10X10}."],
+      ["A mstag garante quantas plaquinhas vou vender?", "Não. O resultado depende do seu preço, da sua região e do seu trabalho de venda. Da nossa parte, cada plaquinha sai gravada e testada, e o suporte é direto pelo WhatsApp."],
     ],
-    relacionados: ["plaquinha-avaliacao-google", "plaquinha-nfc", "cartao-nfc-avaliacao-google"],
+    relacionados: ["plaquinha-avaliacao-google", "plaquinha-nfc", "produtos/placa-avaliacao-google"],
   },
 ];

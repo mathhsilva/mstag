@@ -17,8 +17,12 @@ Site estático (HTML + CSS + JS puro, sem build). É só abrir o `index.html` ou
 - Plaquinhas 10 × 10 cm: R$ 79,99. Plaquinhas 10 × 15 cm em L (Clássica 10 × 15 e display de mesa): R$ 89,99.
 - O frete é sempre calculado à parte, pelo CEP, no WhatsApp.
 - Kit (3 plaquinhas): R$ 189,00.
-- Revenda: a partir de 6 unidades, em 3 faixas (6–14, 15–29, 30+). Os valores das faixas são passados só pelo WhatsApp e não aparecem no site.
-- A partir de 5 unidades no carrinho (cada kit conta como 3), o site esconde os preços e mostra só "Consulte os preços para empresas e revendedores" com o botão do WhatsApp. O limite fica em `LIMITE_ATACADO`, no `js/main.js`.
+- Placa personalizada (arte do cliente): 10 × 10 R$ 89,99 · 10 × 15 R$ 99,99 · 20 × 30 R$ 139,99 no Pix (mesmos valores de catalogo.mstag.com.br).
+- São duas regras diferentes, de propósito:
+  - **Consulta por quantidade (empresas que compram para uso próprio):** a partir de 5 unidades no carrinho (cada kit conta como 3), o site esconde os preços e chama para o WhatsApp. Campo `COMERCIAL.consultaQuantidade`.
+  - **Programa de revenda (com painel):** pedido mínimo de 6 unidades, em 3 faixas (6–14, 15–29, 30+), modelos e cores misturados. Campo `COMERCIAL.revenda`. Os valores das faixas são passados só pelo WhatsApp; para publicá-los (tabela + simulação de faturamento e margem bruta), acrescente `valor` em cada faixa e rode o gerador.
+
+Todas as regras comerciais (prazo, pagamento, parcelas, quantidades, revenda) ficam em **`COMERCIAL`**, no `js/config.js`. Site, carrinho, páginas, dados estruturados e `llms.txt` leem dali.
 
 ## Onde editar
 
@@ -28,7 +32,10 @@ Tudo que muda com frequência está em **`js/config.js`**:
 | --- | --- |
 | Número do WhatsApp (DDI + DDD, só dígitos; hoje (41) 98469-9726) | `LOJA.whatsapp` e `LOJA.whatsappExibicao` |
 | Empresa por trás da marca (Hinnovation) | `LOJA.empresa` |
-| Instagram (hoje @mstagbr), e-mail, prazo, frete | `LOJA.*` |
+| Instagram (hoje @mstagbr), e-mail | `LOJA.*` |
+| Google Analytics 4 (ID `G-...`; vazio = desligado) | `LOJA.ga4` |
+| Prazo, pagamento, parcelas, consulta por quantidade, revenda | `COMERCIAL` |
+| Placa personalizada: tamanhos, preços e foto | `PERSONALIZADA` |
 | Linha Clássica: tamanhos, preços, cores e fotos | `CLASSICA` |
 | Cartão NFC Google (dupla face): preço, textos e fotos | `CARTAO_GOOGLE` |
 | Linha Tech: produtos, preços, selos e medidas | `PRODUTOS` |
@@ -53,9 +60,25 @@ O site já sai preparado para aparecer em buscas como "plaquinha NFC", "plaquinh
 - Bloco "Guia rápido" com explicação e tabela de preços em texto, que buscadores e IAs leem sem precisar rodar JavaScript.
 - `robots.txt` (libera buscadores e robôs de IA), `sitemap.xml` e `llms.txt` (resumo da loja para IAs).
 
-### Frete, prazo e devolução (Google)
+### Frete e devolução nos dados estruturados
 
-Os dados de frete por região, prazos (produção + entrega, em dias úteis) e a política de devolução que vão para o Google ficam em `ENVIO` e `DEVOLUCAO`, no `js/config.js`. O `freteMax` é o valor máximo cobrado em cada região e precisa bater com o frete real. Depois de mudar, rode `node tools/seo.mjs`.
+Os dados estruturados **não** informam frete máximo nem política de devolução, porque esses valores não aparecem no site e não foram confirmados. Os números antigos ficam guardados em `ENVIO_PENDENTE` só como referência. Para voltar a publicá-los, primeiro mostre as mesmas condições numa página (ex.: `/atendimento/`) e só depois inclua no gerador.
+
+A disponibilidade das ofertas é `MadeToOrder` (produzido depois do pedido), coerente com o prazo de produção exibido.
+
+### lastmod real
+
+O `sitemap.xml` usa a data da última mudança real de cada página, guardada em `tools/lastmod.json` (o gerador compara o conteúdo; se nada mudou, a data fica). Faça commit desse arquivo junto com as páginas.
+
+### Medição (Google Analytics 4 ou Tag Manager)
+
+Os eventos já estão no `js/main.js`: `view_item` (página de produto), `add_to_cart`, `begin_checkout` (finalizar no WhatsApp), `generate_lead` (revenda e consulta por quantidade) e `contact` (outros botões de WhatsApp). Nenhum evento leva nome, CEP, telefone, link ou nome do negócio. A origem da visita (UTM e site de origem) é guardada só durante a sessão e vai junto nos eventos.
+
+- **GA4 direto:** coloque o ID em `LOJA.ga4`. O site carrega o gtag e envia os eventos.
+- **Google Tag Manager:** deixe `LOJA.ga4` vazio, instale o contêiner do GTM no `<head>` do `index.html` (e rode o gerador, que copia o cabeçalho) e crie gatilhos de evento personalizado com os nomes acima. Use só um dos dois caminhos, para não contar em dobro.
+- Outros scripts podem chamar `window.mstagMedir(nome, parametros)`.
+
+A verificação do Search Console é feita por DNS (registro TXT `google-site-verification`), então não há nada no código para preservar; o Bing pode importar a propriedade do Search Console.
 
 ### Páginas de busca
 
@@ -95,7 +118,8 @@ Envie para a pasta `public_html` **somente** estes itens:
 robots.txt   sitemap.xml   llms.txt
 css/   js/   assets/
 plaquinha-avaliacao-google/   plaquinha-nfc/   plaquinha-nfc-instagram/
-cartao-nfc-avaliacao-google/   cardapio-digital-nfc/
+cartao-nfc-avaliacao-google/   cardapio-digital-nfc/   revenda-plaquinha-nfc/
+produtos/   sobre/   atendimento/
 ```
 
 Não envie `tools/`, `README.md` nem `.git` (o `.htaccess` bloqueia esses caminhos caso sejam enviados sem querer).

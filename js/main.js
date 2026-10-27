@@ -2,7 +2,9 @@
   "use strict";
 
   var LOJA = window.LOJA || {};
+  var COMERCIAL = window.COMERCIAL || {};
   var PRODUTOS = window.PRODUTOS || [];
+  var PERSO = window.PERSONALIZADA;
   var reduzMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var ASSET = window.ASSET || function (p) { return p; };
   // Nas páginas em subpastas, <body data-home="../"> aponta para a página principal
@@ -11,6 +13,11 @@
 
   var brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
   function preco(v) { return brl.format(v).replace(/ /g, " "); }
+  // "ou 3× de R$ x" conforme COMERCIAL.parcelas (js/config.js)
+  function parcela(v) {
+    var n = COMERCIAL.parcelas || 0;
+    return n > 1 ? "ou " + n + "× de " + preco(v / n) : "no " + (COMERCIAL.pagamento || "Pix ou cartão");
+  }
   function $(sel, ctx) { return (ctx || document).querySelector(sel); }
   function $all(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
   function esc(s) {
@@ -303,7 +310,9 @@
       ? [["Tamanho", rotulo(CLASSICA.tamanhos, c.tam)], ["Cor", rotulo(CLASSICA.cores, c.cor)]]
       : c.estilo === "cartao-google"
         ? [["Faces", "preta e branca"], ["Inclui", "base de madeira"]]
-        : [["Acabamento", NOMES_COR[c.cor]]];
+        : c.estilo === "personalizada"
+          ? [["Tamanho", rotulo(PERSO.tamanhos, c.tam)], ["Arte", "do cliente, combinada no WhatsApp"]].concat(c.soPix ? [["Pagamento", "valor no Pix"]] : [])
+          : [["Acabamento", NOMES_COR[c.cor]]];
     if (c.nome) d.push(["Nome na placa", c.nome]);
     if (c.link) d.push(["Link", c.link]);
     return d;
@@ -311,6 +320,7 @@
   function miniatura(c) {
     if (c.estilo === "classica") return placaClassica(c.tam, c.cor);
     if (c.estilo === "cartao-google") return '<img class="line__photo" src="' + ASSET(CARTAO.fotos[0].src) + '" alt="">';
+    if (c.estilo === "personalizada") return '<img class="line__photo" src="' + ASSET(PERSO.foto.src) + '" alt="">';
     return plate({ modelo: c.modelo, cor: c.cor, nome: c.nome });
   }
 
@@ -321,6 +331,7 @@
     else carrinho.push(Object.assign({ chave: chave, qtd: 1 }, item));
     salvar();
     renderCarrinho();
+    medir("add_to_cart", { currency: "BRL", value: item.preco, items: [itemMedido(item, 1)] });
     var cont = $("#contadorCarrinho");
     cont.classList.remove("bump"); void cont.offsetWidth; cont.classList.add("bump");
     toast(item.titulo + " no carrinho", "Ver carrinho", abrirCarrinho);
@@ -361,8 +372,8 @@
     atualizarLinkPedido();
   }
 
-  /* ---------- Pedidos a partir de 5 unidades ---------- */
-  var LIMITE_ATACADO = 5;
+  /* ---------- Pedidos em quantidade (COMERCIAL.consultaQuantidade, hoje 5 unidades) ---------- */
+  var LIMITE_ATACADO = COMERCIAL.consultaQuantidade || 5;
   // Cada kit conta como 3 plaquinhas
   function unidades() {
     return carrinho.reduce(function (s, c) { return s + c.qtd * (c.id === "kit" ? 3 : 1); }, 0);
@@ -488,6 +499,7 @@
         return;
       }
       atualizarLinkPedido();
+      medir("begin_checkout", { currency: "BRL", value: total(), items: carrinho.map(function (c) { return itemMedido(c, c.qtd); }) });
       toast("Abrindo o WhatsApp com o seu pedido");
     });
     renderCarrinho();
@@ -530,6 +542,7 @@
         '<div class="product__buy"><div class="price">' + (CLASSICA.exclusivoSite ? SELO_SITE : "") + '<s id="precoDeClassica"></s><b id="precoClassica"></b><small id="parcelaClassica"></small>' + FRETE + '</div>' +
           '<button class="btn btn--primary add-btn" type="button" data-add-classica>' + ICON.plus + "Adicionar</button></div>" +
         '<a class="muted small" href="' + HOME + '#personalize" data-personalizar="classica" style="font-weight:700">Adicionar o meu link e nome</a>' +
+        linkDetalhes(CLASSICA) +
       "</div></article>";
   }
 
@@ -556,6 +569,7 @@
         '<ul class="ticks">' + CARTAO.destaques.map(function (d) { return "<li>" + esc(d) + "</li>"; }).join("") + "</ul>" +
         '<div class="product__buy"><div class="price"><b>' + preco(CARTAO.preco) + "</b><small>" + esc(CARTAO.inclui || "no Pix ou no cartão") + "</small>" + FRETE + "</div>" +
           '<button class="btn btn--primary add-btn" type="button" data-add-cartao>' + ICON.plus + "Adicionar</button></div>" +
+        linkDetalhes(CARTAO) +
       "</div></article>";
   }
   function mostrarFotoCartao(i) {
@@ -586,7 +600,7 @@
     var t = tamanhoAtual();
     $("#precoClassica").textContent = preco(t.preco);
     $("#precoDeClassica").textContent = t.precoDe ? preco(t.precoDe) : "";
-    $("#parcelaClassica").textContent = "ou 3× de " + preco(t.preco / 3);
+    $("#parcelaClassica").textContent = parcela(t.preco);
     var slot = $("#fotoClassica");
     slot.innerHTML = placaClassica(sel.tam, sel.cor, true);
     if (animar && !reduzMovimento) { slot.classList.remove("swap"); void slot.offsetWidth; slot.classList.add("swap"); }
@@ -620,12 +634,13 @@
             (p.exclusivoSite && !off ? SELO_SITE : "") +
             (p.precoDe ? "<s>" + preco(p.precoDe) + "</s>" : "") +
             "<b>" + preco(p.preco) + "</b>" +
-            "<small>" + (off ? "Voltamos a vender em breve" : "ou 3× de " + preco(p.preco / 3)) + "</small>" + (off ? "" : FRETE) + "</div>" +
+            "<small>" + (off ? "Voltamos a vender em breve" : parcela(p.preco)) + "</small>" + (off ? "" : FRETE) + "</div>" +
             (off
               ? '<button class="btn add-btn add-btn--off" type="button" disabled>Indisponível</button>'
               : '<button class="btn btn--primary add-btn" type="button" data-add="' + p.id + '">' + ICON.plus + "Adicionar</button>") +
           "</div>" +
           (PERSONALIZAVEIS[p.id] && !off ? '<a class="muted small" href="' + HOME + '#personalize" data-personalizar="' + p.id + '" style="font-weight:700">Personalizar com o meu nome</a>' : "") +
+          linkDetalhes(p) +
         "</div></article>";
     }).join("");
     atualizarCardClassica(false);
@@ -799,6 +814,183 @@
   }
 
   /* ------------------------------------------------------------
+     Compra nas páginas de produto: <div data-compra="classica|cartao-google|multilink|personalizada">
+     O conteúdo vem pronto no HTML (tools/seo.mjs); aqui só ligamos opções, preço e carrinho.
+     ------------------------------------------------------------ */
+  function linkDetalhes(p) {
+    return p && p.pagina ? '<a class="product__more" href="' + HOME + p.pagina + '">Ver detalhes, medidas e dúvidas</a>' : "";
+  }
+  function iniciarCompra() {
+    var box = $("[data-compra]");
+    if (!box) return;
+    var tipo = box.getAttribute("data-compra");
+    var foto = $("[data-foto-principal]");
+    var est = { tam: "", cor: "" };
+    var pegar = function (attr) { var b = $("[" + attr + '][aria-pressed="true"]', box); return b ? b.getAttribute(attr) : ""; };
+    est.tam = pegar("data-tam"); est.cor = pegar("data-ccor") || pegar("data-acab");
+
+    function itemAtual() {
+      if (tipo === "classica") {
+        var t = CLASSICA.tamanhos.find(function (x) { return x.id === est.tam; });
+        return { id: CLASSICA.id, estilo: "classica", titulo: CLASSICA.nome, preco: t.preco, tam: est.tam, cor: est.cor };
+      }
+      if (tipo === "personalizada") {
+        var tp = PERSO.tamanhos.find(function (x) { return x.id === est.tam; });
+        return { id: PERSO.id, estilo: "personalizada", titulo: PERSO.nome, preco: tp.preco, tam: est.tam, cor: "", soPix: !!tp.soPix };
+      }
+      if (tipo === CARTAO.id) return { id: CARTAO.id, estilo: "cartao-google", titulo: CARTAO.nome, preco: CARTAO.preco };
+      var p = PRODUTOS.find(function (x) { return x.id === tipo; });
+      return { id: p.id, estilo: "tech", titulo: p.nome, preco: p.preco, modelo: p.visual.modelo, cor: est.cor || p.visual.cor };
+    }
+    function atualizar(animar) {
+      $all("[data-tam]", box).forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-tam") === est.tam ? "true" : "false"); });
+      $all("[data-ccor]", box).forEach(function (b) {
+        var ok = corDisponivel(est.tam, b.getAttribute("data-ccor"));
+        b.setAttribute("aria-pressed", b.getAttribute("data-ccor") === est.cor ? "true" : "false");
+        b.classList.toggle("is-off", !ok);
+      });
+      $all("[data-acab]", box).forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-acab") === est.cor ? "true" : "false"); });
+      var it = itemAtual();
+      var el = $("[data-preco]", box); if (el) el.textContent = preco(it.preco);
+      var pa = $("[data-parcela]", box); if (pa) pa.textContent = it.soPix ? "no Pix" : parcela(it.preco);
+      var nc = $("[data-nome-cor]", box); if (nc && tipo === "classica") nc.textContent = rotulo(CLASSICA.cores, est.cor);
+      // a foto inicial já vem no HTML; só redesenha quando o cliente troca uma opção
+      if (!animar || !foto) return;
+      if (tipo === "classica") {
+        foto.innerHTML = placaClassica(est.tam, est.cor, true);
+        foto.classList.toggle("is-tall", est.tam === "10x15");
+      } else if ($("[data-acab]", box)) {
+        foto.innerHTML = plate({ modelo: it.modelo, cor: it.cor, nome: "Seu negócio" });
+      }
+      if (!reduzMovimento) { foto.classList.remove("swap"); void foto.offsetWidth; foto.classList.add("swap"); }
+    }
+    box.addEventListener("click", function (e) {
+      var b;
+      if ((b = e.target.closest("[data-tam]"))) {
+        est.tam = b.getAttribute("data-tam");
+        if (tipo === "classica" && !corDisponivel(est.tam, est.cor)) est.cor = Object.keys(CLASSICA.imagens[est.tam])[0];
+        atualizar(true);
+      } else if ((b = e.target.closest("[data-ccor]"))) {
+        var cor = b.getAttribute("data-ccor");
+        if (!corDisponivel(est.tam, cor)) {
+          var t = CLASSICA.tamanhos.find(function (x) { return corDisponivel(x.id, cor); });
+          if (!t) return;
+          est.tam = t.id;
+        }
+        est.cor = cor;
+        atualizar(true);
+      } else if ((b = e.target.closest("[data-acab]"))) {
+        est.cor = b.getAttribute("data-acab");
+        atualizar(true);
+      } else if (e.target.closest("[data-comprar]")) {
+        adicionar(itemAtual());
+      }
+    });
+    // Galeria de fotos (miniaturas)
+    $all("[data-thumb]").forEach(function (t) {
+      t.addEventListener("click", function () {
+        var img = foto && foto.querySelector("img");
+        if (!img) return;
+        img.src = t.getAttribute("data-thumb");
+        img.alt = t.getAttribute("data-alt") || img.alt;
+        $all("[data-thumb]").forEach(function (x) { x.setAttribute("aria-pressed", x === t ? "true" : "false"); });
+      });
+    });
+    atualizar(false);
+    var it = itemAtual();
+    medir("view_item", { currency: "BRL", value: it.preco, items: [itemMedido(it, 1)] });
+  }
+
+  /* ------------------------------------------------------------
+     Menu no celular
+     ------------------------------------------------------------ */
+  function iniciarMenu() {
+    var btn = $("#abrirMenu"), nav = $("#menuPrincipal");
+    if (!btn || !nav) return;
+    function fechar(foco) {
+      document.documentElement.classList.remove("menu-aberto");
+      btn.setAttribute("aria-expanded", "false");
+      if (foco) btn.focus();
+    }
+    btn.addEventListener("click", function () {
+      var abrir = btn.getAttribute("aria-expanded") !== "true";
+      document.documentElement.classList.toggle("menu-aberto", abrir);
+      btn.setAttribute("aria-expanded", abrir ? "true" : "false");
+      if (abrir) { var a = nav.querySelector("a"); if (a) a.focus(); }
+    });
+    nav.addEventListener("click", function (e) { if (e.target.closest("a")) fechar(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && btn.getAttribute("aria-expanded") === "true") fechar(true); });
+    window.matchMedia("(min-width: 1021px)").addEventListener("change", function (m) { if (m.matches) fechar(false); });
+  }
+
+  /* ------------------------------------------------------------
+     Medição (GA4 / Google Tag Manager)
+     Só nomes de evento, produtos e valores. Nome, CEP, telefone, link e nome do negócio
+     digitados pelo cliente nunca entram nos eventos.
+     ------------------------------------------------------------ */
+  // Origem da visita (UTM e site de origem), guardada só durante a sessão
+  var ORIGEM = (function () {
+    var o = null;
+    try { o = JSON.parse(sessionStorage.getItem("mstag-origem")); } catch (e) {}
+    if (o) return o;
+    o = {};
+    try {
+      var q = new URLSearchParams(location.search);
+      ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach(function (k) {
+        if (q.get(k)) o[k] = q.get(k).slice(0, 100);
+      });
+      if (document.referrer) {
+        var r = new URL(document.referrer).hostname;
+        if (r && r !== location.hostname) o.origem_site = r;
+      }
+      sessionStorage.setItem("mstag-origem", JSON.stringify(o));
+    } catch (e) {}
+    return o;
+  })();
+  if (LOJA.ga4 && /^G-[A-Z0-9]+$/.test(LOJA.ga4)) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", LOJA.ga4);
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + LOJA.ga4;
+    document.head.appendChild(s);
+  }
+  function itemMedido(c, qtd) {
+    var it = { item_id: c.id, item_name: c.titulo, item_brand: LOJA.nome || "mstag", price: c.preco, quantity: qtd };
+    var v = [c.tam, c.cor].filter(Boolean).join(" / ");
+    if (v) it.item_variant = v;
+    return it;
+  }
+  var ultimoEvento = { chave: "", t: 0 };
+  function medir(nome, params) {
+    var dados = Object.assign({}, ORIGEM, params || {});
+    // evita contar duas vezes o mesmo clique (toque duplo, clique repetido)
+    var chave = nome + JSON.stringify(dados);
+    if (chave === ultimoEvento.chave && Date.now() - ultimoEvento.t < 1500) return;
+    ultimoEvento = { chave: chave, t: Date.now() };
+    if (typeof window.gtag === "function" && LOJA.ga4) { window.gtag("event", nome, dados); return; }
+    // Sem GA4 direto: entrega para o Google Tag Manager, se existir
+    window.dataLayer = window.dataLayer || [];
+    if (dados.items) window.dataLayer.push({ ecommerce: null });
+    var ev = { event: nome };
+    if (dados.items) { ev.ecommerce = { currency: dados.currency, value: dados.value, items: dados.items }; delete dados.items; }
+    window.dataLayer.push(Object.assign(ev, dados));
+  }
+  window.mstagMedir = medir; // ponto de integração para outros scripts
+  function iniciarMedicao() {
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest('a[href*="api.whatsapp.com"], a[href*="wa.me"]');
+      if (!a || e.defaultPrevented || a.id === "finalizar") return;
+      var local = a.getAttribute("data-medir") || (a.closest("[id]") || {}).id || "pagina";
+      if (a.id === "falarAtacado") medir("generate_lead", { lead_type: "quantidade", contact_method: "whatsapp", unidades: unidades() });
+      else if (a.getAttribute("data-medir") === "revenda" || /revenda/.test(location.pathname)) medir("generate_lead", { lead_type: "revenda", contact_method: "whatsapp", local: local });
+      else medir("contact", { contact_method: "whatsapp", local: local });
+    });
+  }
+
+  /* ------------------------------------------------------------
      Utilidades
      ------------------------------------------------------------ */
   // Usa o endereço oficial api.whatsapp.com/send direto: o atalho wa.me passa por um
@@ -835,7 +1027,7 @@
   /* Realce ao rolar: só para o que está abaixo da dobra; o resto já está visível */
   function iniciarReveal() {
     if (reduzMovimento || !("IntersectionObserver" in window)) return;
-    var alvos = $all(".product, .step, .use, .perk, .compare__col, .faq details, .final");
+    var alvos = $all(".product, .step, .use, .perk, .compare__col, .faq details, .final, .caminho, .linha__card, .reais__item, .suporte__item, .related__card");
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (en) {
         if (!en.isIntersecting) return;
@@ -861,10 +1053,13 @@
   }
 
   iniciarLoja();
+  iniciarMenu();
   iniciarPlacas();
   iniciarDemo();
   iniciarProdutos();
   iniciarCarrinho();
   iniciarConfig();
+  iniciarCompra();
+  iniciarMedicao();
   iniciarReveal();
 })();

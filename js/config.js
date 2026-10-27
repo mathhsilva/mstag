@@ -23,20 +23,52 @@ window.LOJA = {
   whatsappExibicao: "(41) 98469-9726",
   instagram: "mstagbr",
   email: "contato@mstag.com.br",
-  empresa: { nome: "Hinnovation", site: "https://hinnovation.com.br" },
-  cidade: "Enviamos para todo o Brasil",
-  frete: "Frete calculado no WhatsApp conforme o seu CEP",
-  prazo: "Produção em 3 a 4 dias úteis",
+  // Empresa responsável pela marca. Razão social, CNPJ e cidade conforme hinnovation.com.br.
+  empresa: { nome: "Hinnovation", razaoSocial: "Hinnovation LTDA", cnpj: "58.404.029/0001-19", cidade: "Curitiba-PR", site: "https://hinnovation.com.br" },
+  // Analytics: cole aqui o ID do Google Analytics 4 (ex.: "G-XXXXXXX") para ligar a medição.
+  // Vazio = nada é carregado. Os eventos também vão para window.dataLayer (Google Tag Manager).
+  ga4: "",
 };
 
 /*
- * Frete, prazos e devolução informados ao Google (dados estruturados dos produtos).
- * Não aparecem no site: o frete continua sendo calculado pelo CEP no WhatsApp.
- * freteMax é o valor máximo cobrado na região (o Google mostra "frete até R$ X").
- * Prazos em dias úteis. Depois de mudar, rode   node tools/seo.mjs
+ * Regras comerciais: um lugar só para prazos, pagamento, pedidos em quantidade e revenda.
+ * Usado pelo site (main.js), pelas páginas geradas, pelos dados estruturados e pelo llms.txt.
+ * Depois de mudar, rode   node tools/seo.mjs
  */
-window.ENVIO = {
-  producao: [3, 4],
+window.COMERCIAL = {
+  envio: "Enviamos para todo o Brasil",
+  frete: "O frete é calculado pelo seu CEP e informado no WhatsApp, antes do pagamento",
+  prazoProducao: "3 a 4 dias úteis",
+  pagamento: "Pix ou cartão",
+  parcelas: 3, // aparece como "ou 3× de R$ x" ao lado do preço; 0 ou 1 esconde
+  // A partir desta quantidade no carrinho (cada kit conta como 3), o site esconde os preços
+  // e chama para a consulta de preço por quantidade (empresas que compram para uso próprio).
+  consultaQuantidade: 5,
+  revenda: {
+    minimo: 6, // pedido mínimo do programa de revenda (painel incluso)
+    // Faixas pela quantidade total do pedido. Hoje os valores são passados só no WhatsApp.
+    // Para publicar a tabela e a simulação no site, acrescente  valor: 00.00  em cada faixa
+    // (atenção: este arquivo é público, então o valor fica visível assim que entra aqui).
+    faixas: [{ de: 6, ate: 14 }, { de: 15, ate: 29 }, { de: 30 }],
+    misturarModelos: true, // a faixa vale para a soma do pedido, com modelos e cores à vontade
+    modelos: [
+      "Avaliação Google · Linha Clássica 10 × 10 cm (preto e azul ou azul)",
+      "Avaliação Google · Linha Tech 10 × 10 cm",
+      "Plaquinha NFC Instagram 10 × 10 cm",
+      "Plaquinha NFC WhatsApp 10 × 10 cm",
+    ],
+    mensalidade: 0,
+    painel: "https://app.mstag.com.br",
+    validadeConvite: "7 dias",
+  },
+};
+window.LOJA.prazo = "Produção em " + window.COMERCIAL.prazoProducao;
+
+/*
+ * Frete por região: NÃO vai para o site nem para os dados estruturados enquanto os valores
+ * não forem confirmados e exibidos na página. Fica aqui só como referência.
+ */
+window.ENVIO_PENDENTE = {
   regioes: [
     { nome: "Sul", ufs: ["PR", "SC", "RS"], freteMax: 25, entrega: [2, 4] },
     { nome: "Sudeste", ufs: ["SP", "RJ", "MG", "ES"], freteMax: 30, entrega: [3, 5] },
@@ -45,10 +77,22 @@ window.ENVIO = {
     { nome: "Norte", ufs: ["TO", "PA", "AP", "AM", "RR", "AC", "RO"], freteMax: 45, entrega: [5, 9] },
   ],
 };
-window.DEVOLUCAO = {
-  dias: 7, // direito de arrependimento, contado a partir do recebimento
-  freteDeVoltaPeloCliente: true,
-  // o dinheiro é devolvido quando as peças chegam e são conferidas
+
+/*
+ * Placa personalizada: arte do cliente (logo, cores e texto), com NFC e QR code.
+ * Mesmos valores publicados em catalogo.mstag.com.br.
+ */
+window.PERSONALIZADA = {
+  id: "personalizada",
+  pagina: "produtos/placa-nfc-personalizada/",
+  nome: "Placa NFC Personalizada",
+  resumo: "A plaquinha com o seu logo, as suas cores e o texto que você quiser, com NFC e QR code. Para Google, Instagram, WhatsApp, cardápio, Wi-Fi, Pix ou o seu site.",
+  tamanhos: [
+    { id: "10x10", rotulo: "10 × 10 cm", uso: "Balcão e caixa", preco: 89.99 },
+    { id: "10x15", rotulo: "10 × 15 cm", uso: "Em pé, com base em L", preco: 99.99 },
+    { id: "20x30", rotulo: "20 × 30 cm", uso: "Em pé, com base em L", preco: 139.99, soPix: true },
+  ],
+  foto: { src: "assets/trabalhos/otica-zonatto-10x15.jpg", alt: "Arte de uma placa personalizada 10 × 15 cm entregue para a Ótica Família Zonatto, com QR code e NFC", w: 1000, h: 1500 },
 };
 
 /*
@@ -57,8 +101,9 @@ window.DEVOLUCAO = {
  */
 window.CLASSICA = {
   id: "classica-google",
+  pagina: "produtos/placa-avaliacao-google/", // página do produto (gerada por tools/seo.mjs)
   nome: "Avaliação Google · Linha Clássica",
-  resumo: "O nosso design mais pedido. Aproximou o celular ou apontou a câmera, o cliente cai direto na tela de 5 estrelas do seu perfil.",
+  resumo: "O nosso design mais pedido. Aproximou o celular ou apontou a câmera, o cliente cai direto na tela de avaliação do seu perfil no Google.",
   selo: "Mais vendida",
   // exclusivoSite: true  -> mostra o selo "Preço exclusivo do site" perto do preço (desligado)
   material: "acrílico 3 mm · NFC + QR dinâmico",
@@ -90,8 +135,9 @@ window.CLASSICA = {
  */
 window.CARTAO_GOOGLE = {
   id: "cartao-google",
+  pagina: "cartao-nfc-avaliacao-google/",
   nome: "Cartão NFC Avaliação Google",
-  resumo: "Um cartão com duas faces, preta de um lado e branca do outro, que já vem com base de madeira para ficar em pé no balcão. Vire para combinar com o seu espaço. Um toque do celular e o cliente já está nas 5 estrelas.",
+  resumo: "Um cartão com duas faces, preta de um lado e branca do outro, que já vem com base de madeira para ficar em pé no balcão. Vire para combinar com o seu espaço. Um toque do celular e a tela de avaliação do seu perfil já abre.",
   preco: 19.9,
   selo: "Novo · base inclusa",
   material: "Cartão NFC dupla face + base de madeira",
@@ -116,7 +162,7 @@ window.PRODUTOS = [
   {
     id: "google",
     nome: "Avaliação Google · Linha Tech",
-    resumo: "Visual minimalista com o nome do seu negócio em destaque. Um toque e o cliente já está nas estrelas.",
+    resumo: "Visual minimalista com o nome do seu negócio em destaque. Um toque e a tela de avaliação do seu perfil já abre.",
     preco: 79.99,
     medida: "10 × 10 cm · acrílico 3 mm",
     visual: { modelo: "google", cor: "dark" },
@@ -139,6 +185,7 @@ window.PRODUTOS = [
   },
   {
     id: "multilink",
+    pagina: "produtos/display-nfc-multilink/",
     nome: "Display de Mesa NFC Multi-link",
     resumo: "Uma página com cardápio, Wi-Fi, Pix, Instagram e WhatsApp. Troque os links quando quiser.",
     preco: 89.99,

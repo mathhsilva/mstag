@@ -42,7 +42,7 @@ ErrorDocument 404 /404.html
   RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1/ [R=301,L]
 
   # 5) Arquivos de trabalho que não devem ficar públicos, caso sejam enviados sem querer
-  RewriteRule ^(?:tools(?:/|$)|README\.md$|\.git(?:/|$)|node_modules(?:/|$)) - [R=404,L]
+  RewriteRule ^(?:tools(?:/|$)|social(?:/|$)|README\.md$|\.git(?:/|$)|node_modules(?:/|$)) - [R=404,L]
 </IfModule>
 
 # Bloqueia arquivos ocultos (.git, .env etc.), mas libera o .well-known (usado pelo SSL)
